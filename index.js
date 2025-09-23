@@ -1,3 +1,13 @@
+let computerScore = 0;
+let humanScore = 0;
+let roundCount = 0;
+let finalResult = ''; 
+
+
+const humanMovesButtons = document.querySelectorAll('button'); 
+
+humanMovesButtons.forEach(button => button.addEventListener('click', playGame));
+
 function getComputerChoice(computerMove){
 
     computerMove = Math.floor(Math.random() *10); 
@@ -17,28 +27,18 @@ function getComputerChoice(computerMove){
         return computerMove;
 }
 
-let computerScore = 0;
-let humanScore = 0;
-
-
-function getHumanChoice(getUserInput){
-
-    getUserInput = prompt('what is your best shot? rock paper or scissors?'); 
-
-    return getUserInput;
-}
-
-
-function playGame(){
+function playGame(e){
 
     let computerMove = getComputerChoice();
-    let humanMove = getHumanChoice();   
+    let humanMove = event.target.textContent;
     let result ='';
+    let para = document.querySelector('.para');
+   
     
-    if (humanMove.toLowerCase() === computerMove) {
+    if (humanMove === computerMove) {
         result = 'tie'; 
         console.log('tie');
-    }else if(humanMove.toLowerCase() === 'paper' && computerMove === 'rock' || humanMove.toLowerCase() === 'rock' && computerMove === 'scissor' || humanMove.toLowerCase() === 'scissor' && computerMove === 'paper'){
+    }else if(humanMove  === 'paper' && computerMove === 'rock' || humanMove === 'rock' && computerMove === 'scissor' || humanMove === 'scissor' && computerMove === 'paper'){
 
         result ='you won!';
         console.log('you won!');
@@ -55,26 +55,30 @@ function playGame(){
     
     }
 
-    alert(`you choose ${humanMove} and computer choose ${computerMove} therefore ${result}.\nhuman: ${humanScore}
-computer:${computerScore}`);
-
+    roundCount ++; 
+    console.log(roundCount);
+    
+    para.textContent = `you choose ${humanMove} and computer choose ${computerMove} therefore ${result}.\nhuman: ${humanScore}
+computer:${computerScore}`;
+    
+    if (humanScore > computerScore) {
+        finalResult ='Human Won!';
+     }else if (humanScore === computerScore){
+        finalResult ='Its a Tie';
+     } else { finalResult = 'Computer Won';}
+    if (roundCount === 5){
+     alert(`Final score is:\nHuman score:${humanScore}\nComputer score:${computerScore}\n${finalResult}`);
+     humanScore = 0;
+     computerScore = 0;
+     roundCount = 0;
+    }  
     return {computerMove, result, humanMove};
+} 
 
-}
 
 
-function playRound(){
+ 
 
-    let rounds = playGame;
-    let finalResult ='';
-    for(let i = 0; i < 5; i++){
-       rounds();
-    } if (humanScore > computerScore){
-        finalResult = 'HUMAN WON';
-    }else {
-        finalResult = 'COMPUTER WON!';
-    }
-        
-    alert (`Final score is:\nHuman score:${humanScore}\nComputer score:${computerScore}\n${finalResult}`);
 
-}playRound(); 
+
+
